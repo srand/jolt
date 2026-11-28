@@ -17,6 +17,10 @@ class SQLitePosix(autotools.Autotools):
     srcdir = "{git[sqlite]}"
     options = [
         "--{shared[enable,disable]}-shared",
+        # SQLite's Tcl extension and test programs would link the Tcl that
+        # configure finds on the machine, which needn't match the compiler's
+        # C library (for example a Nix toolchain on a non-Nix host).
+        "--disable-tcl",
     ]
 
 
