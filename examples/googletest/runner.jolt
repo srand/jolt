@@ -5,7 +5,7 @@ from jolt.plugins.ninja import CXXExecutable
 
 class Test(CXXExecutable):
     cxxflags = ["-std=c++17"]
-    requires = ["gtest/main"]
+    requires = ["google/test/main"]
     sources = ["test.cpp"]
 
 
