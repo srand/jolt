@@ -42,12 +42,18 @@ Example:
 
 from functools import wraps
 from os import path
+from xml.etree import ElementTree as ET
 import json
+import shlex
 
 from jolt import BooleanParameter, IntParameter, Parameter, Runner
+from jolt import filesystem as fs
 from jolt import influence
+from jolt import log
+from jolt import utils
 from jolt.error import raise_task_error, raise_task_error_if
 from jolt.plugins import junit
+from jolt.tasks import MultiTask, SubTask
 from jolt.utils import deprecated, ignore_exception
 
 
@@ -469,6 +475,101 @@ def shuffle(default: bool = False, param: bool = True, attr: str = "shuffle"):
     return decorator
 
 
+def _is_disabled(name):
+    """ True if a test suite or test case name is disabled, as Google Test decides. """
+    return name.startswith("DISABLED_") or "/DISABLED_" in name
+
+
+def _parse_test_list(output, disabled=False):
+    """
+    Parses the output of ``--gtest_list_tests``.
+
+    Returns a dictionary with the test cases of each test suite, in listed
+    order. Suites without listed test cases are left out, as are disabled
+    suites and test cases unless ``disabled`` is set.
+    """
+    suites = {}
+    suite = None
+    for line in output.splitlines():
+        name = line.split("#", 1)[0].strip()
+        if not name:
+            continue
+        if not line[0].isspace():
+            # Other output, such as "Running main() from gmock_main.cc",
+            # doesn't end with a period.
+            suite = name[:-1] if name.endswith(".") else None
+            continue
+        if suite is None:
+            continue
+        if not disabled and (_is_disabled(suite) or _is_disabled(name)):
+            continue
+        suites.setdefault(suite, []).append(name)
+    return suites
+
+
+def _merge_junit_reports(reports, output):
+    """ Merges Google Test JUnit reports into one, skipping missing reports. """
+    totals = {"tests": 0, "failures": 0, "disabled": 0, "errors": 0}
+    time = 0.0
+    merged = ET.Element("testsuites")
+    for report in reports:
+        try:
+            root = ET.parse(report).getroot()
+        except (OSError, ET.ParseError):
+            continue
+        for attr in totals:
+            totals[attr] += int(root.get(attr, "0"))
+        time += float(root.get("time", "0").rstrip("s") or "0")
+        merged.extend(root.findall("testsuite"))
+    for attr, value in totals.items():
+        merged.set(attr, str(value))
+    merged.set("time", "{:.3f}".format(time))
+    merged.set("name", "AllTests")
+    fs.makedirs(path.dirname(output) or ".")
+    ET.ElementTree(merged).write(output, encoding="UTF-8", xml_declaration=True)
+
+
+class _SuiteSubtask(SubTask):
+    """ Runs the listed test cases of one test suite. """
+
+    def __init__(self, task, name, cwd, command, report):
+        super().__init__(task)
+        self._cwd = cwd
+        self._command = command
+        self._report = report
+        self.failed = False
+        self.add_identity(cwd)
+        self.add_identity(str(command))
+        # Passed suites are run again when anything that the task depends on
+        # changes, but not when the task is run again after another suite failed.
+        self.add_influence(task.identity)
+        self.add_output(path.relpath(report, task.joltdir))
+        self.set_message(name)
+
+    def run(self):
+        task = self._task
+        fs.unlink(self._report, ignore_errors=True)
+        timeout = int(task.timeout) if task.timeout is not None else None
+        try:
+            with self._tools.cwd(self._cwd):
+                self._tools.run(
+                    self._command,
+                    shell=bool(task.shell),
+                    timeout=timeout,
+                    output_on_error=True)
+        except Exception as exc:
+            if task.fail_fast:
+                raise
+            # Let the other suites run and fail the task when all have completed
+            log.error("{}: {}", self.message, exc)
+            self.failed = True
+
+    def set_uptodate(self):
+        # A failed suite must run again the next time
+        if not self.failed:
+            super().set_uptodate()
+
+
 @break_on_failure()
 @brief()
 @disabled()
@@ -478,7 +579,7 @@ def shuffle(default: bool = False, param: bool = True, attr: str = "shuffle"):
 @repeat()
 @seed()
 @shuffle()
-class GTestRunner(Runner):
+class GTestRunner(MultiTask, Runner):
     """
     Abstract task base class that runs Google Test applications.
 
@@ -493,6 +594,20 @@ class GTestRunner(Runner):
     A JUnit test report is generated and published in the task artifact.
     The results of the report are also imported into Jolt and distributed
     with report emails if the email plugin has been enabled.
+
+    With ``parallel`` set, the test suites of each executable run in
+    parallel, one process per suite, as many at a time as the task may
+    use threads. The executables are first run with ``--gtest_list_tests``
+    to find the test cases that ``filter`` selects, and each suite process
+    is passed exactly the test cases of its suite with ``--gtest_filter``.
+    Disabled test cases are only run with ``disabled`` set. The output of
+    a suite is only shown if it fails. The JUnit reports of the suites are
+    merged into the published report.
+
+    Without ``fail_fast``, all suites run even if some fail, and the task
+    fails when all have completed. When the task is run again with the same
+    inputs, only the suites that failed run again. With ``fail_fast``, no
+    more suites are started once one has failed.
 
     Example:
 
@@ -524,5 +639,87 @@ class GTestRunner(Runner):
     seed = IntParameter(0, min=0, max=99999, help="Random number generator seed.")
     """ Random number generator seed. """
 
+    parallel = BooleanParameter(False, help="Run test suites in parallel.")
+    """ Run test suites in parallel, one process per suite. """
+
     shuffle = BooleanParameter(True, help="Randomize test-case execution order.")
     """ Randomize test-case execution order. """
+
+    def run(self, deps, tools):
+        if not self.parallel:
+            return Runner.run(self, deps, tools)
+
+        output = tools.getenv("GTEST_OUTPUT")
+        raise_task_error_if(
+            output and output.split(":", 1)[0] != "xml", self,
+            "Only XML output is supported when test suites run in parallel")
+
+        self._gtest_reports = {}
+        self._gtest_suites = []
+        try:
+            MultiTask.run(self, deps, tools)
+        finally:
+            if output:
+                self._merge_reports(tools, output)
+
+        failed = [str(suite) for suite in self._gtest_suites if suite.failed]
+        raise_task_error_if(failed, self, "Test suites failed: {}", ", ".join(failed))
+
+    def generate(self, deps, tools):
+        args = [str(arg) for arg in tools.expand(self.args)]
+        reportdir = tools.builddir("gtest-suites", incremental=True)
+        found = False
+
+        for task, artifact in deps.items():
+            if not artifact.task.is_cacheable():
+                continue
+            if artifact.strings.executable is None:
+                self.verbose("No executable found in task artifact for '{}'", task)
+                continue
+            found = True
+            name = artifact.task.short_qualified_name
+
+            with tools.cwd(artifact.path):
+                exe = tools.expand_path(str(artifact.strings.executable))
+                with tools.environ(GTEST_OUTPUT=None):
+                    listing = tools.run(
+                        self._gtest_command(exe, args, "--gtest_list_tests"),
+                        shell=bool(self.shell), output_on_error=True)
+
+            reports = self._gtest_reports.setdefault(exe, [])
+            suites = _parse_test_list(listing, disabled=bool(self.disabled))
+            for suite, cases in suites.items():
+                report = fs.path.join(reportdir, utils.canonical(name), utils.canonical(suite) + ".xml")
+                gtest_filter = ":".join(f"{suite}.{case}" for case in cases)
+                command = self._gtest_command(
+                    exe, args,
+                    "--gtest_filter=" + gtest_filter,
+                    "--gtest_output=xml:" + report)
+                subtask = _SuiteSubtask(self, f"{name} {suite}", artifact.path, command, report)
+                self._add_subtask(subtask)
+                self._gtest_suites.append(subtask)
+                reports.append(report)
+
+        raise_task_error_if(
+            not found, self,
+            "No executable found in any requirement artifact")
+
+    def _gtest_command(self, exe, args, *gtest_args):
+        # Commands are expanded by tools.run()
+        gtest_args = [arg.replace("{", "{{").replace("}", "}}") for arg in gtest_args]
+        if self.shell:
+            return " ".join([exe] + args + [shlex.quote(arg) for arg in gtest_args])
+        return [exe] + args + gtest_args
+
+    def _merge_reports(self, tools, output):
+        """ Merges the reports of the suites as Google Test would have written them. """
+        output = output.split(":", 1)[1] if ":" in output else ""
+        output = fs.path.join(tools.getcwd(), output or "test_detail.xml")
+        if output.endswith(fs.sep) or fs.path.isdir(output):
+            # One report per executable, named after it
+            for exe, reports in self._gtest_reports.items():
+                name = fs.path.splitext(fs.path.basename(exe))[0] + ".xml"
+                _merge_junit_reports(reports, fs.path.join(output, name))
+        else:
+            reports = [report for reports in self._gtest_reports.values() for report in reports]
+            _merge_junit_reports(reports, output)
