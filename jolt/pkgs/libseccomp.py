@@ -12,7 +12,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class Libseccomp(autotools.Autotools):
     name = "libseccomp"
-    version = Parameter("2.6.1", help="libseccomp version.")
+    version = Parameter("2.6.2", help="libseccomp version.")
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:url=https://github.com/seccomp/libseccomp.git,rev=v{version}"]
     requires_gperf = ["gperf"]
