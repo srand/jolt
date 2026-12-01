@@ -9,7 +9,7 @@ from jolt.pkgs import compiler
 @attributes.requires("requires_compiler")
 class Blake3(cmake.CMake):
     name = "blake3"
-    version = Parameter("1.8.7", help="BLAKE3 version.")
+    version = Parameter("1.8.9", help="BLAKE3 version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
