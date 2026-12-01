@@ -13,7 +13,7 @@ class MagicEnum(cmake.CMake):
     """ Static reflection for enums in C++ """
 
     name = "magic_enum"
-    version = Parameter("0.9.8", help="magic_enum version.")
+    version = Parameter("0.10.0", help="magic_enum version.")
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
     requires_git = ["git:url=https://github.com/Neargye/magic_enum.git,rev=v{version}"]
     srcdir = "{git[magic_enum]}"
