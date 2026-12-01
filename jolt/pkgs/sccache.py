@@ -8,7 +8,7 @@ class Sccache(Download):
     """ Shared compiler cache """
 
     name = "sccache"
-    version = Parameter("0.19.0", help="sccache version.")
+    version = Parameter("0.20.1", help="sccache version.")
     url = "https://github.com/mozilla/sccache/releases/download/v{version}/sccache-v{version}-{_triple}.{_ext}"
 
     @property
