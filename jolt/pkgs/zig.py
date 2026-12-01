@@ -8,7 +8,7 @@ class Zig(Download):
     """ Zig compiler and C/C++ cross compiler """
 
     name = "zig"
-    version = Parameter("0.17.0", help="Zig version.")
+    version = Parameter("0.17.1", help="Zig version.")
     url = "https://ziglang.org/download/{version}/zig-{zig_arch}-{_os}-{version}.{_ext}"
 
     @property
