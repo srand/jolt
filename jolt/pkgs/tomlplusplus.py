@@ -10,7 +10,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class TomlPlusPlus(cmake.CMake):
     name = "tomlplusplus"
-    version = Parameter("3.4.0", help="toml++ version.")
+    version = Parameter("3.5.1", help="toml++ version.")
     tests = BooleanParameter(False, help="Build tests.")
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
     requires_git = ["git:url=https://github.com/marzer/tomlplusplus.git,rev=v{version}"]
