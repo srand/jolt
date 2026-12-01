@@ -14,7 +14,7 @@ class Hiredis(cmake.CMake):
     """ Minimalistic C client library for Redis """
 
     name = "hiredis"
-    version = Parameter("1.5.0", help="hiredis version.")
+    version = Parameter("1.5.1", help="hiredis version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     ssl = BooleanParameter(False, help="Enable SSL support.")
