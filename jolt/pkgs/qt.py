@@ -16,7 +16,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class Qt(cmake.CMake):
     name = "qt"
-    version = Parameter("6.12.0", help="Qt version.")
+    version = Parameter("6.12.1", help="Qt version.")
     gl = BooleanParameter(True, help="Enable OpenGL support.")
     webengine = BooleanParameter(False, help="Enable WebEngine module.")
 
