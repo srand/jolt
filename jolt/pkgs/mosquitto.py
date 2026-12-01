@@ -15,7 +15,7 @@ class Mosquitto(cmake.CMake):
     """ MQTT broker, client library and command line clients """
 
     name = "mosquitto"
-    version = Parameter("2.1.2", help="Mosquitto version.")
+    version = Parameter("2.1.4", help="Mosquitto version.")
     ssl = BooleanParameter(True, help="Enable SSL support.")
     requires_cjson = ["cjson:pic=true"]
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
