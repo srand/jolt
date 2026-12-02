@@ -41,6 +41,9 @@ grpc_keepalive_timeout = config.getduration(NAME, "grpc_keepalive_timeout")
 grpc_keepalive_without_calls = config.getboolean(NAME, "grpc_keepalive_without_calls", False)
 if grpc_keepalive_time is not None:
     grpc_keepalive_opts.append(("grpc.keepalive_time_ms", int(grpc_keepalive_time.total_seconds() * 1000)))
+    # Keep pinging while waiting on response streams, during which the
+    # client sends no data. gRPC stops after two pings by default.
+    grpc_keepalive_opts.append(("grpc.http2.max_pings_without_data", 0))
 if grpc_keepalive_timeout is not None:
     grpc_keepalive_opts.append(("grpc.keepalive_timeout_ms", int(grpc_keepalive_timeout.total_seconds() * 1000)))
 if grpc_keepalive_without_calls:
