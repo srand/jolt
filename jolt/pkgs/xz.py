@@ -12,7 +12,7 @@ from jolt.pkgs import compiler
 @attributes.requires("requires_compiler")
 class Xz(cmake.CMake):
     name = "xz"
-    version = Parameter("5.8.4", help="XZ Utils version.")
+    version = Parameter("5.8.5", help="XZ Utils version.")
     pic = BooleanParameter(True, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
