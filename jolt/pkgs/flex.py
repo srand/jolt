@@ -12,7 +12,7 @@ class Flex(autotools.Autotools):
     """ Fast lexical analyzer generator """
 
     name = "flex"
-    version = Parameter("2.6.4", help="flex version.")
+    version = Parameter("2.7.21", help="flex version.")
     requires_compiler = ["virtual/compiler/c"]
     requires_m4 = ["m4"]
     requires_src = ["fetch:alias=src,url=https://github.com/westes/flex/releases/download/v{version}/flex-{version}.tar.gz"]
