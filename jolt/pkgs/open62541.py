@@ -15,7 +15,7 @@ class Open62541(cmake.CMake):
     """ OPC UA client and server library """
 
     name = "open62541"
-    version = Parameter("1.5.10", help="open62541 version.")
+    version = Parameter("1.5.11", help="open62541 version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     ssl = BooleanParameter(True, help="Enable SSL support.")
