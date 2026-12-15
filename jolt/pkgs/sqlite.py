@@ -10,7 +10,7 @@ from jolt.pkgs import compiler
 @attributes.requires("requires_compiler")
 class SQLitePosix(autotools.Autotools):
     name = "sqlite/posix"
-    version = Parameter("3.54.1", help="SQLite version.")
+    version = Parameter("3.55.0", help="SQLite version.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:url=https://github.com/sqlite/sqlite.git,rev=version-{version}"]
@@ -31,7 +31,7 @@ class SQLitePosix(autotools.Autotools):
 @attributes.requires("requires_compiler")
 class SQLiteWin32(Task):
     name = "sqlite/win32"
-    version = Parameter("3.54.1", help="SQLite version.")
+    version = Parameter("3.55.0", help="SQLite version.")
     shared = BooleanParameter(True, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:clean=true,url=https://github.com/sqlite/sqlite.git,rev=version-{version}"]
@@ -74,7 +74,7 @@ Cflags: -I${{includedir}}
 @attributes.system
 class SQLite(Alias):
     name = "sqlite"
-    version = Parameter("3.54.1", help="SQLite version.")
+    version = Parameter("3.55.0", help="SQLite version.")
     shared = BooleanParameter(False, help="Use shared libraries.")
     requires_darwin = ["sqlite/posix:shared={shared},version={version}"]
     requires_linux = requires_darwin
