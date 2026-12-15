@@ -12,7 +12,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class RE2(cmake.CMake):
     name = "re2"
-    version = Parameter("2025-11-05", help="RE2 version.")
+    version = Parameter("2026-12-08", help="RE2 version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
