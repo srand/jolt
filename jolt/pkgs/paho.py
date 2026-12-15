@@ -12,7 +12,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class PahoMQTT_C(cmake.CMake):
     name = "paho/mqtt-c"
-    version = Parameter("1.3.16", help="Paho MQTT C version.")
+    version = Parameter("1.3.17", help="Paho MQTT C version.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     ssl = BooleanParameter(True, help="Enable SSL support.")
     requires_compiler = ["virtual/compiler/c"]
