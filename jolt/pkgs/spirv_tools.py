@@ -10,7 +10,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class SpirvTools(cmake.CMake):
     name = "spirv-tools"
-    version = Parameter("2026.4", help="SPIRV-Tools version.")
+    version = Parameter("2026.5", help="SPIRV-Tools version.")
     tests = BooleanParameter(False, help="Build tests.")
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
     requires_git = ["git:url=https://github.com/KhronosGroup/SPIRV-Tools.git,rev=v{version}"]
