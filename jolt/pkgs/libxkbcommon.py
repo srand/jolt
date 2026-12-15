@@ -12,7 +12,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class Libxkbcommon(meson.Meson):
     name = "libxkbcommon"
-    version = Parameter("1.13.2", help="libxkbcommon version.")
+    version = Parameter("1.13.3", help="libxkbcommon version.")
     x11 = BooleanParameter(False, help="Build the libxkbcommon-x11 library.")
     requires_compiler = ["virtual/compiler/c"]
     requires_bison = ["bison"]
