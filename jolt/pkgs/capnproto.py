@@ -15,7 +15,7 @@ class CapnProto(cmake.CMake):
     """ Data interchange format and capability-based RPC system """
 
     name = "capnproto"
-    version = Parameter("1.5.0", help="Cap'n Proto version.")
+    version = Parameter("1.6.1", help="Cap'n Proto version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     ssl = BooleanParameter(False, help="Enable OpenSSL support.")
