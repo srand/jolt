@@ -16,7 +16,7 @@ LIBCLC_TRIPLES = {
 @attributes.common_metadata()
 class LLVMFromBin(Download):
     name = "llvm/bin"
-    version = Parameter("23.1.6", help="LLVM version.")
+    version = Parameter("23.1.7", help="LLVM version.")
     url = [
         "https://github.com/llvm/llvm-project/releases/download/llvmorg-{version}/LLVM-{version}-Linux-X64.tar.xz"
     ]
