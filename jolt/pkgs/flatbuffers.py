@@ -11,7 +11,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class Flatbuffers(cmake.CMake):
     name = "flatbuffers"
-    version = Parameter("25.12.19", help="FlatBuffers version.")
+    version = Parameter("26.12.11", help="FlatBuffers version.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
     requires_git = ["git:url=https://github.com/google/flatbuffers.git,rev=v{version}"]
