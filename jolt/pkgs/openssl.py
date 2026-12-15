@@ -14,7 +14,7 @@ from jolt.tasks import ListParameter, TaskRegistry
 @attributes.requires("requires_compiler")
 class OpenSSL(Task):
     name = "openssl"
-    version = Parameter("4.1.0", help="OpenSSL version.")
+    version = Parameter("4.1.1", help="OpenSSL version.")
     shared = BooleanParameter(False, help="Build shared libraries.")
 
     requires_compiler = ["virtual/compiler/c"]
