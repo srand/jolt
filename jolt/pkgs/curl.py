@@ -16,7 +16,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class Curl(cmake.CMake):
     name = "curl"
-    version = Parameter("8.23.0", help="curl version.")
+    version = Parameter("8.24.0", help="curl version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
