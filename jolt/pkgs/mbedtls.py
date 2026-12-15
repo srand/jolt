@@ -13,7 +13,7 @@ class MbedTls(cmake.CMake):
     """ TLS and cryptography library for embedded systems """
 
     name = "mbedtls"
-    version = Parameter("4.2.0", help="Mbed TLS version.")
+    version = Parameter("4.3.0", help="Mbed TLS version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
