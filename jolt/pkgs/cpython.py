@@ -40,7 +40,7 @@ class CPythonPosix(autotools.Autotools):
     """ Builds and publishes CPython libraries and headers. """
 
     name = "cpython/posix"
-    version = Parameter("3.15.2", help="CPython version.")
+    version = Parameter("3.15.3", help="CPython version.")
     libffi = BooleanParameter(True, help="Enable libffi support.")
     sqlite = BooleanParameter(True, help="Enable SQLite support.")
     ssl = BooleanParameter(True, help="Enable SSL support.")
@@ -84,7 +84,7 @@ class CPythonWin32(Task):
     """ Builds and publishes CPython libraries and headers. """
 
     name = "cpython/win32"
-    version = Parameter("3.15.2", help="CPython version.")
+    version = Parameter("3.15.3", help="CPython version.")
     ssl = BooleanParameter(True, help="Enable SSL support.")
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:url=https://github.com/python/cpython.git,rev=v{version}"]
@@ -169,7 +169,7 @@ Cflags: -I${{includedir}}
 class CPython(Alias):
     """ Alias for CPython """
     name = "cpython"
-    version = Parameter("3.15.2", help="CPython version.")
+    version = Parameter("3.15.3", help="CPython version.")
     requires_darwin = ["cpython/posix:version={version}"]
     requires_linux = requires_darwin
     requires_windows = ["cpython/win32:version={version}"]
