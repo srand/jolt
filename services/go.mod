@@ -10,7 +10,7 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.7
 	github.com/golang/protobuf v1.5.4
 	github.com/google/uuid v1.6.0
-	github.com/klauspost/compress v1.18.7
+	github.com/klauspost/compress v1.20.2
 	github.com/mitchellh/mapstructure v1.5.0
 	github.com/spf13/afero v1.15.0
 	github.com/spf13/cobra v1.10.2
