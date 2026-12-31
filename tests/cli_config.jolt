@@ -67,6 +67,13 @@ class ConfigCli(testsupport.JoltTest):
         self.assertEqual(val, True)
         self.assertEqual(type(val), bool)
 
+    def test_config_multiline(self):
+        with self.tools.cwd(self.ws):
+            self.tools.write_file("multi.conf", "[section]\nkey = first\n    second\n")
+        expected = "section.key = first\n              second"
+        self.assertIn(expected, self.jolt("-c multi.conf config section.key"))
+        self.assertIn(expected, self.jolt("-c multi.conf config -l"))
+
     def test_config_default(self):
         self.jolt("config section.key value")
 
