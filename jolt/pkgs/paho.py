@@ -41,7 +41,7 @@ class PahoMQTT_C(cmake.CMake):
 @attributes.requires("requires_compiler")
 class PahoMQTT_CXX(cmake.CMake):
     name = "paho/mqtt-cxx"
-    version = Parameter("1.6.0", help="Paho MQTT C++ version.")
+    version = Parameter("1.7.0", help="Paho MQTT C++ version.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     ssl = BooleanParameter(True, help="Enable SSL support.")
     requires_compiler = ["virtual/compiler/c", "virtual/compiler/cxx"]
