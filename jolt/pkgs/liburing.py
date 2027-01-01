@@ -12,7 +12,7 @@ class Liburing(Task):
     """ Library for the Linux io_uring interface """
 
     name = "liburing"
-    version = Parameter("2.15", help="liburing version.")
+    version = Parameter("2.16", help="liburing version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
