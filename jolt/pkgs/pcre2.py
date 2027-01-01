@@ -16,7 +16,7 @@ class Pcre2(cmake.CMake):
     """ Perl compatible regular expressions, for 8, 16 and 32-bit code units """
 
     name = "pcre2"
-    version = Parameter("10.49", help="PCRE2 version.")
+    version = Parameter("10.50", help="PCRE2 version.")
     jit = BooleanParameter(True, help="Enable just-in-time compilation.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
