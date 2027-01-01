@@ -11,7 +11,7 @@ class Libsodium(autotools.Autotools):
     """ Library for encryption, decryption, signatures and password hashing, including Argon2 """
 
     name = "libsodium"
-    version = Parameter("1.0.22", help="libsodium version.")
+    version = Parameter("1.0.23", help="libsodium version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
