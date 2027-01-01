@@ -13,7 +13,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class LibjpegTurbo(cmake.CMake):
     name = "libjpeg-turbo"
-    version = Parameter("3.2.1", help="libjpeg-turbo version.")
+    version = Parameter("3.2.2", help="libjpeg-turbo version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
