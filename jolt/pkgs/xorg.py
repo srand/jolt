@@ -405,7 +405,7 @@ class Xorgproto(meson.Meson):
     """ Combined X.Org X11 protocol headers """
 
     name = "xorg/xorgproto"
-    version = Parameter("2026.1", help="xorgproto version.")
+    version = Parameter("2026.2", help="xorgproto version.")
     requires_compiler = ["virtual/compiler/c"]
     requires_src = ["fetch:alias=src,url=https://www.x.org/releases/individual/proto/xorgproto-{version}.tar.xz"]
     srcdir = "{fetch[src]}/xorgproto-{version}"
