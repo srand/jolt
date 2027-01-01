@@ -12,7 +12,7 @@ class CanUtils(cmake.CMake):
     """ SocketCAN command line utilities: candump, cansend, cangen and others """
 
     name = "can-utils"
-    version = Parameter("2025.01", help="can-utils version.")
+    version = Parameter("2026.12", help="can-utils version.")
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:url=https://github.com/linux-can/can-utils.git,rev=v{version}"]
     srcdir = "{git[can-utils]}"
