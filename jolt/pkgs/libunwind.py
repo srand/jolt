@@ -12,7 +12,7 @@ from jolt.pkgs import compiler
 @attributes.requires("requires_compiler")
 class LibUnwind(autotools.Autotools):
     name = "libunwind"
-    version = Parameter("1.8.3", help="libunwind version.")
+    version = Parameter("1.10.0", help="libunwind version.")
     options = ["--disable-tests"]
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:url=https://github.com/libunwind/libunwind.git,rev=v{version}"]
