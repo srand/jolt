@@ -13,7 +13,7 @@ class WolfSsl(cmake.CMake):
     """ Embedded TLS library """
 
     name = "wolfssl"
-    version = Parameter("5.9.4", help="wolfSSL version.")
+    version = Parameter("5.9.6", help="wolfSSL version.")
     pic = BooleanParameter(False, help="Build with position independent code.")
     shared = BooleanParameter(False, help="Build shared libraries.")
     requires_compiler = ["virtual/compiler/c"]
