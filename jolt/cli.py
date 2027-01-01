@@ -628,10 +628,14 @@ def _config(ctx, list, delete, global_, user, key, value):
     if user:
         alias = "user"
 
+    def _print_value(name, value):
+        prefix = "{} = ".format(name)
+        print(prefix + str(value).replace("\n", "\n" + " " * len(prefix)))
+
     def _print_key(section, opt):
         value = config.get(section, opt, alias=alias)
         raise_error_if(value is None, "No such key: {}".format(key))
-        print("{} = {}".format(key, value))
+        _print_value(key, value)
 
     def _print_section(section):
         print("{}".format(section))
@@ -639,7 +643,7 @@ def _config(ctx, list, delete, global_, user, key, value):
     if list:
         for section, option, value in config.items(alias):
             if option:
-                print("{}.{} = {}".format(section, option, value))
+                _print_value("{}.{}".format(section, option), value)
             else:
                 print(section)
     elif delete:
