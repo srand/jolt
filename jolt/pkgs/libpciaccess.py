@@ -10,7 +10,7 @@ from jolt.tasks import TaskRegistry
 @attributes.requires("requires_compiler")
 class Libpciaccess(meson.Meson):
     name = "libpciaccess"
-    version = Parameter("0.19", help="libpciaccess version.")
+    version = Parameter("0.19.1", help="libpciaccess version.")
     requires_compiler = ["virtual/compiler/c"]
     requires_git = ["git:url=https://gitlab.freedesktop.org/xorg/lib/libpciaccess.git,rev=libpciaccess-{version}"]
     requires_zlib = ["virtual/zlib:pic=true"]
